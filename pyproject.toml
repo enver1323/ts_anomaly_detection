@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mac-ad"
+version = "0.1.0"
+description = "Standalone MAC time-series anomaly detectors (masked memory backbone + masked conv autoencoder)"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "torch>=1.13",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+mac-ad = "mac_ad.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mac_ad*"]
